@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Son Vapur</title>
+<meta name="claude:search" content="Son Vapur, tarayıcıda oynanan Türkçe bir hikâye ve hayatta kalma oyunu. Oyuncu sisli bir adada yürür, gaz toplar, sokak lambalarını yakar, geceleri denizden gelen Diplilerden korunur ve iki sondan birini seçer. Kuşbakışı çizim, petrol yeşili deniz, kiremit çatılar. Mystery island survival adventure game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Çıkışı olmayan bir adada geçen kısa hikâyeli hayatta kalma oyunu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+SC:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Oyun alanı"></canvas>
+
+<div id="hud" hidden>
+  <div id="top">
+    <div id="goal"><b id="phase"></b><span id="goalText"></span><i id="bar"><u id="barFill"></u></i></div>
+    <button id="mute" aria-label="Sesi kapat">Ses açık</button>
+  </div>
+  <div id="stats"><span id="hearts" role="img"></span><span id="cans"></span><i id="lampBar"><u id="lampFill"></u></i></div>
+  <button id="act" hidden></button>
+  <button id="light" aria-label="Feneri kaldır">Fener</button>
+</div>
+
+<section id="title">
+  <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2b30"/><stop offset=".6" stop-color="#2f6b68"/><stop offset="1" stop-color="#d98a6a"/></linearGradient>
+      <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe9c0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9c0" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h800v650H0z"/>
+    <path class="beam" fill="url(#beam)" d="M596 388L0 270v190z"/>
+    <path fill="#174a4b" d="M330 650c40-60 90-62 130-100 40-30 80-22 120-40 60-10 90 30 130 60 40 25 60 50 90 80z"/>
+    <path fill="#efe3cf" d="M578 530l8-130h22l8 130z"/><path fill="#b5452f" d="M581 490l2-32h28l2 32zM582 400h30l-15-26z"/><path fill="#ffe9c0" d="M588 380h18v18h-18z"/>
+    <path fill="#0d3336" d="M400 610h50v-30l-25-20-25 20zM470 600h60v-34l-30-22-30 22zM660 616h56v-32l-28-20-28 20z"/>
+    <path fill="#ffb37a" d="M416 590h10v10h-10zM490 576h12v12h-12zM682 594h10v10h-10z"/>
+    <path fill="#0d3b3f" d="M0 648h800v252H0z"/>
+    <g fill="#1d5a5b"><path d="M40 690h180v4H40zM300 720h240v4H300zM120 770h140v4H120zM560 760h200v4H560zM20 830h260v4H20zM400 840h220v4H400z"/></g>
+    <g class="shift"><g class="boat"><path fill="#efe3cf" d="M96 640h170v28H96z"/><path fill="#b5452f" d="M70 668h226l-26 40H92z"/><path fill="#efe3cf" d="M130 612h96v28h-96z"/><path fill="#22282a" d="M168 574h24v38h-24z"/><path fill="#b5452f" d="M168 584h24v9h-24z"/><path fill="#ffb37a" d="M110 648h14v10h-14zM140 648h14v10h-14zM170 648h14v10h-14zM200 648h14v10h-14zM230 648h14v10h-14z"/></g></g>
+    <g fill="#cfe0d8" opacity=".16"><ellipse cx="200" cy="656" rx="330" ry="22"/><ellipse cx="640" cy="640" rx="260" ry="26"/><ellipse cx="420" cy="730" rx="420" ry="20"/></g>
+  </svg>
+  <div class="copy">
+    <h1>Son Vapur</h1>
+    <p>Vapur seni Kırkdalga Adası’na bıraktı. Saatler 19.40’ta durmuş ve kimse adadan ayrılamıyor. Hava kararınca denizden bir şeyler çıkıyor.</p>
+    <div class="row"><button id="start">Yeni oyun</button><button id="resume" hidden>Devam et</button></div>
+    <small>Telefonda ekranı sürükleyerek yürü. Klavyede WASD veya ok tuşları yürütür, E etkileşir, boşluk feneri kaldırır.</small>
+  </div>
+</section>
+
+<section id="talk" hidden aria-live="polite">
+  <canvas id="face" width="192" height="192"></canvas>
+  <div><b id="who"></b><p id="line"></p><div id="opts"></div></div>
+</section>
+
+<section id="radio" class="panel" hidden>
+  <div><h2>Eski telsiz</h2><p id="radioText">Yalnızca cızırtı var. Doğru frekansı bul.</p>
+  <output id="freq">12,00 MHz</output><div id="signal"></div>
+  <label for="dial">Frekans</label><input id="dial" type="range" min="10" max="30" step="0.1" value="12">
+  <div class="row"><button id="listen">Dinle</button><button id="leave" class="ghost">Uzaklaş</button></div></div>
+</section>
+
+<section id="end" class="panel" hidden><div><h2 id="endTitle"></h2><div id="endText"></div><div class="row"><button id="again"></button></div></div></section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
